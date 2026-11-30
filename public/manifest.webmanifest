@@ -1,0 +1,17 @@
+{
+  "name": "PattyAI",
+  "short_name": "PattyAI",
+  "description": "Technology news, learning and personal productivity.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f4fb",
+  "theme_color": "#75439d",
+  "icons": [
+    {
+      "src": "/pattyai-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
