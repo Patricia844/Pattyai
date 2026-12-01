@@ -59,11 +59,11 @@ Web Push can arrive while the PattyAI page is closed, provided the browser permi
 
 ## Deploy on Render
 
-The root `render.yaml` defines a static frontend, an always-on FastAPI service, and a PostgreSQL database in Frankfurt. Review Render's current charges before creating the Blueprint; the API service and database use paid plans so the in-process 8:00 AM notification scheduler can stay online. The API runs one Uvicorn worker and one instance to avoid starting multiple schedulers.
+The root `render.yaml` defines a static frontend, a free FastAPI service, and a free PostgreSQL database in Frankfurt for testing. Render free web services sleep after 15 minutes without traffic, so the in-process 8:00 AM notification scheduler may miss reminders while the API is asleep. Free PostgreSQL expires after 30 days, so do not rely on it for lasting user data. The API runs one Uvicorn worker and one instance to avoid starting multiple schedulers.
 
 1. Push this project to a GitHub repository. The `.gitignore` excludes local environment files, the virtual environment, build output, and the local SQLite database. Local accounts and data are not copied to the production database.
-2. Before creating the Blueprint, generate production Web Push keys locally with `python -m backend.generate_vapid_keys`. Keep `.env` private; Render will prompt for the public key, private key, and VAPID subject.
-3. In Render, choose **New → Blueprint**, select the repository, enter the VAPID values and the static site's expected HTTPS origin for `CORS_ORIGINS` (normally `https://pattyai-web.onrender.com`), then review the services and paid plans before confirming.
+2. Before creating the Blueprint, generate Web Push keys locally with `python -m backend.generate_vapid_keys`. Keep `.env` private; Render will prompt for the public key, private key, and VAPID subject. Push reminders are not reliable on the free sleeping API.
+3. In Render, choose **New → Blueprint**, select the repository, enter the VAPID values and the static site's expected HTTPS origin for `CORS_ORIGINS` (normally `https://pattyai-web.onrender.com`), then review the free plans and their limitations before confirming.
 4. After the first deploy, verify the static site's actual URL and update `CORS_ORIGINS` on the API service if Render assigned a different hostname.
 5. Confirm the API health endpoint returns `{"status":"ok","service":"PattyAI"}`, then open the static site, register a test account, and verify news, saved data, and notifications over HTTPS.
 
